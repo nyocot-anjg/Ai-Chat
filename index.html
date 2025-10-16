@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat AI</title>
+</head>
+<body>
+  <h2>Chat AI</h2>
+  <textarea id="msg" rows="3" cols="50" placeholder="Tulis pesanmu..."></textarea><br>
+  <button id="send">Kirim</button>
+  <p id="reply"></p>
+
+  <script>
+    document.getElementById("send").onclick = async () => {
+      const msg = document.getElementById("msg").value;
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ message: msg })
+      });
+      const data = await res.json();
+      document.getElementById("reply").textContent = data.reply;
+    };
+  </script>
+</body>
+</html>
